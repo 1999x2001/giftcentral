@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiftCentral.net - Perfect Gifts for Everyone</title>
+  <meta name="description" content="Find the perfect gift for every occasion. Expert gift guides, curated lists, and top picks for all holidays and celebrations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #e94560;
+      --gold: #f4a261;
+      --light: #fafafa;
+      --dark: #16213e;
+      --text: #333;
+      --text-light: #666;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.6;
+    }
+    
+    /* Header */
+    header {
+      background: var(--primary);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+    
+    .logo span { color: var(--accent); }
+    
+    nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      margin-left: 30px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    nav a:hover { color: var(--accent); }
+    
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .search-box input {
+      flex: 1;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+    }
+    
+    .search-box button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+    
+    .search-box button:hover {
+      transform: scale(1.05);
+      background: #d63850;
+    }
+    
+    /* Categories */
+    .categories {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .category-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    
+    .category-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    
+    .category-info {
+      padding: 20px;
+    }
+    
+    .category-info h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+    
+    .category-info p {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+    
+    /* Featured Guides */
+    .guides {
+      background: white;
+      padding: 60px 20px;
+    }
+    
+    .guides-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .guide-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    
+    .guide-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .guide-img {
+      height: 200px;
+      background: var(--primary);
+      position: relative;
+    }
+    
+    .guide-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--accent);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .guide-content {
+      padding: 25px;
+    }
+    
+    .guide-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    
+    .guide-content p {
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+    
+    .guide-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    /* Newsletter */
+    .newsletter {
+      background: var(--primary);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+    
+    .newsletter p {
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+    
+    .newsletter-form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+    }
+    
+    .newsletter-form button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    
+    footer p {
+      opacity: 0.7;
+      font-size: 14px;
+    }
+    
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .search-box { flex-direction: column; }
+      .header-content { flex-direction: column; gap: 15px; }
+      nav { margin-top: 10px; }
+      nav a { margin: 0 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/" class="logo">Gift<span>Central</span>.net</a>
+      <nav>
+        <a href="#categories">Categories</a>
+        <a href="#guides">Gift Guides</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+  
+  <section class="hero">
+    <h1>Find the Perfect Gift 🎁</h1>
+    <p>Expert gift guides for every occasion, person, and budget. Make gift-giving effortless.</p>
+    <div class="search-box">
+      <input type="text" placeholder="What are you looking for?">
+      <button>Search</button>
+    </div>
+  </section>
+  
+  <section class="categories" id="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-img">👨</div>
+        <div class="category-info">
+          <h3>Gifts for Him</h3>
+          <p>200+ curated picks</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">👩</div>
+        <div class="category-info">
+          <h3>Gifts for Her</h3>
+          <p>250+ curated picks</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">👶</div>
+        <div class="category-info">
+          <h3>Gifts for Kids</h3>
+          <p>150+ curated picks</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">🎮</div>
+        <div class="category-info">
+          <h3>Tech Gifts</h3>
+          <p>100+ curated picks</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">🏠</div>
+        <div class="category-info">
+          <h3>Home & Living</h3>
+          <p>180+ curated picks</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-img">💪</div>
+        <div class="category-info">
+          <h3>Self-Care</h3>
+          <p>120+ curated picks</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="guides" id="guides">
+    <h2 class="section-title">Latest Gift Guides</h2>
+    <div class="guides-grid">
+      <div class="guide-card">
+        <div class="guide-img">
+          <span class="guide-tag">Valentine's Day</span>
+        </div>
+        <div class="guide-content">
+          <h3>Valentine's Day Gifts 2026</h3>
+          <p>Romantic gifts for your special someone at every price point.</p>
+          <a href="/valentines.html" class="guide-link">View Guide →</a>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-img" style="background: linear-gradient(135deg, #f4a261, #e76f51);">
+          <span class="guide-tag">Mother's Day</span>
+        </div>
+        <div class="guide-content">
+          <h3>Mother's Day Gift Guide</h3>
+          <p>Make her day special with these mom-approved picks.</p>
+          <a href="#" class="guide-link">View Guide →</a>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-img" style="background: linear-gradient(135deg, #2a9d8f, #264653);">
+          <span class="guide-tag">Under $25</span>
+        </div>
+        <div class="guide-content">
+          <h3>Best Gifts Under $25</h3>
+          <p>Thoughtful gifts that won't break the bank.</p>
+          <a href="#" class="guide-link">View Guide →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="newsletter">
+    <h2>Get Gift Ideas Weekly 📬</h2>
+    <p>Join 10,000+ subscribers getting curated gift recommendations.</p>
+    <form class="newsletter-form">
+      <input type="email" placeholder="Your email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+  
+  <footer>
+    <p>© 2026 GiftCentral.net - As an Amazon Associate, we earn from qualifying purchases.</p>
+    <p style="margin-top: 10px;">
+      <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Contact</a>
+    </p>
+  </footer>
+</body>
+</html>
